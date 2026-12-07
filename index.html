@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gilpass — Walk Korea like the Camino</title>
+<meta name="description" content="Korea's first coast-to-coast trail, 849 km from the Yellow Sea to the East Sea. We're building the pilgrim layer it's missing: beds along the way, your pack sent ahead, a passport to stamp. Join the waitlist.">
+<meta property="og:title" content="Gilpass — Walk Korea like the Camino">
+<meta property="og:description" content="849 km coast to coast. Beds along the way, your pack sent ahead, a passport to stamp. Join the waitlist.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f6f1e7;
+    --paper-2: #ece4d3;
+    --ink: #1f2a24;
+    --ink-soft: #4d5a52;
+    --pine: #2f5d46;
+    --seal: #c4472d;
+    --line: #d6cbb5;
+    --card: #fffdf8;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--paper); color: var(--ink);
+    font: 16px/1.6 Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  a { color: var(--pine); }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+  h1, h2, h3 { font-family: Fraunces, Georgia, serif; line-height: 1.15; margin: 0 0 .5em; letter-spacing: -.01em; }
+  h1 { font-size: clamp(2.3rem, 6vw, 4.1rem); font-weight: 700; }
+  h2 { font-size: clamp(1.6rem, 3.6vw, 2.3rem); font-weight: 600; }
+  h3 { font-size: 1.2rem; font-weight: 600; }
+  p { margin: 0 0 1em; }
+  .eyebrow { font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--seal); font-weight: 600; margin-bottom: .8em; }
+
+  header.bar { display: flex; align-items: center; justify-content: space-between; padding: 18px 0; }
+  .brand { display: flex; align-items: center; gap: 10px; font-family: Fraunces, serif; font-weight: 700; font-size: 1.35rem; text-decoration: none; color: var(--ink); }
+  .brand svg { width: 34px; height: 34px; }
+  .btn { display: inline-block; background: var(--ink); color: var(--paper); text-decoration: none; font-weight: 600; border: 0; border-radius: 999px; padding: 13px 24px; font-size: 1rem; cursor: pointer; font-family: inherit; }
+  .btn:hover { background: var(--pine); }
+  .btn:disabled { opacity: .6; cursor: wait; }
+  .btn.small { padding: 9px 18px; font-size: .9rem; }
+
+  .hero { padding: 36px 0 20px; }
+  .hero p.lead { font-size: clamp(1.05rem, 2.2vw, 1.25rem); color: var(--ink-soft); max-width: 640px; }
+  .route { margin: 34px 0 10px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 18px 12px; }
+  .route svg { width: 100%; height: auto; display: block; }
+  .route .cap { display: flex; justify-content: space-between; gap: 10px; font-size: .85rem; color: var(--ink-soft); padding: 4px 6px 0; }
+
+  section { padding: 56px 0; }
+  section.alt { background: var(--paper-2); }
+
+  .gap { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); margin-top: 24px; }
+  .gap .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
+  .gap .card .k { font-size: .78rem; text-transform: uppercase; letter-spacing: .1em; color: var(--ink-soft); margin-bottom: 6px; }
+  .gap .card .c { font-weight: 600; margin-bottom: 8px; }
+  .gap .card .kr { color: var(--ink-soft); font-size: .95rem; margin: 0; }
+  .tag { display: inline-block; font-size: .72rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; margin-top: 12px; }
+  .tag.missing { background: #f6ddd5; color: var(--seal); }
+  .tag.partial { background: #dfe9e2; color: var(--pine); }
+
+  .build { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin-top: 24px; }
+  .build .item { border-top: 3px solid var(--ink); padding-top: 14px; }
+  .build .item p { color: var(--ink-soft); font-size: .97rem; }
+  .note { font-size: .88rem; color: var(--ink-soft); }
+
+  .founder { display: grid; gap: 28px; grid-template-columns: 120px 1fr; align-items: start; }
+  .founder svg { width: 120px; height: 120px; }
+  blockquote { margin: 0; font-family: Fraunces, serif; font-size: clamp(1.15rem, 2.4vw, 1.45rem); line-height: 1.45; }
+
+  form { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(18px, 4vw, 34px); margin-top: 22px; }
+  fieldset { border: 0; padding: 0; margin: 0 0 22px; min-width: 0; }
+  legend, label.q { font-weight: 600; display: block; margin-bottom: 8px; }
+  input[type=email], input[type=text], select, textarea {
+    width: 100%; font: inherit; color: var(--ink); background: #fff; border: 1px solid var(--line);
+    border-radius: 10px; padding: 12px 14px;
+  }
+  input:focus, select:focus, textarea:focus { outline: 2px solid var(--pine); outline-offset: 1px; border-color: transparent; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips label { display: inline-flex; align-items: center; gap: 7px; border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; cursor: pointer; background: #fff; font-size: .95rem; }
+  .chips input { accent-color: var(--pine); margin: 0; }
+  .row2 { display: grid; gap: 16px; grid-template-columns: 1fr 1fr; }
+  .consent { display: flex; gap: 10px; align-items: flex-start; font-size: .92rem; color: var(--ink-soft); margin: 4px 0 20px; }
+  .consent input { margin-top: 4px; accent-color: var(--pine); }
+  .msg { margin-top: 14px; font-weight: 600; }
+  .msg.ok { color: var(--pine); }
+  .msg.err { color: var(--seal); }
+
+  details { border-bottom: 1px solid var(--line); padding: 16px 0; }
+  summary { cursor: pointer; font-weight: 600; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; float: right; color: var(--ink-soft); }
+  details[open] summary::after { content: "–"; }
+  details p { color: var(--ink-soft); margin: 10px 0 0; }
+
+  footer { padding: 36px 0 50px; font-size: .85rem; color: var(--ink-soft); }
+  footer ol { padding-left: 18px; margin: 8px 0 0; }
+
+  @media (max-width: 640px) {
+    .row2 { grid-template-columns: 1fr; }
+    .founder { grid-template-columns: 1fr; }
+    .founder svg { width: 84px; height: 84px; }
+    section { padding: 44px 0; }
+    .route .cap span:first-child, .route .cap span:last-child { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="bar">
+    <a class="brand" href="#">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="#c4472d" stroke-width="2.5"/><path d="M9 25 C15 25 15 15 21 15 S27 23 31 15" fill="none" stroke="#1f2a24" stroke-width="2.6" stroke-linecap="round"/><path d="M27.5 13.5 L31.5 14.8 L30.2 18.8" fill="none" stroke="#1f2a24" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Gilpass
+    </a>
+    <a class="btn small" href="#join">Join the waitlist</a>
+  </header>
+
+  <div class="hero">
+    <div class="eyebrow">길 gil · “the way” · pass to walk it</div>
+    <h1>Walk Korea<br>like the Camino.</h1>
+    <p class="lead">Korea's first coast-to-coast trail runs 849 km from the Yellow Sea to the East Sea, through pine forest, mountain villages and temple valleys. The trail is here. What's missing is the pilgrim layer: beds along the way, your pack sent ahead, a passport to stamp. That's what we're building.</p>
+    <a class="btn" href="#join">Get early access</a>
+
+    <div class="route" aria-label="Dongseo Trail, from Taean on the west coast to Uljin on the east coast">
+      <svg viewBox="0 0 1000 170" role="img">
+        <title>Taean to Uljin, 849 km</title>
+        <path d="M30 120 C120 60 190 140 280 100 S430 40 520 85 S690 140 770 70 S900 50 970 60" fill="none" stroke="#d6cbb5" stroke-width="10" stroke-linecap="round"/>
+        <path d="M30 120 C120 60 190 140 280 100 S430 40 520 85 S690 140 770 70 S900 50 970 60" fill="none" stroke="#2f5d46" stroke-width="3" stroke-dasharray="2 14" stroke-linecap="round"/>
+        <g font-family="Inter, sans-serif" font-size="17" fill="#4d5a52">
+          <circle cx="30" cy="120" r="9" fill="#c4472d"/>
+          <circle cx="280" cy="100" r="6" fill="#1f2a24"/>
+          <circle cx="520" cy="85" r="6" fill="#1f2a24"/>
+          <circle cx="770" cy="70" r="6" fill="#1f2a24"/>
+          <circle cx="970" cy="60" r="9" fill="#c4472d"/>
+          <text x="30" y="155" text-anchor="start">Taean · Yellow Sea</text>
+          <text x="970" y="96" text-anchor="end">Uljin · East Sea</text>
+        </g>
+      </svg>
+      <div class="cap"><span>West coast</span><span>849 km · 5 provinces · 239 villages¹</span><span>East coast</span></div>
+    </div>
+  </div>
+</div>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="eyebrow">The gap</div>
+    <h2>What the Camino and the Kumano Kodō have that Korea doesn't (yet)</h2>
+    <p class="note">Korea already has beautiful long trails, and walkers are coming. Foreign finishers of Jeju Olle's 100 km certificate more than doubled in the first half of 2026.² But off Jeju, a solo walker who doesn't read Korean still has to piece everything together alone.</p>
+    <div class="gap">
+      <div class="card">
+        <div class="k">On the Camino</div>
+        <div class="c">Cheap pilgrim beds every 10–20 km</div>
+        <p class="kr">On the Dongseo Trail today: mountain shelters and campsites, mostly booked through Korean-language sites. Fine if you carry a tent.</p>
+        <span class="tag missing">Missing</span>
+      </div>
+      <div class="card">
+        <div class="k">On the Camino &amp; Kumano Kodō</div>
+        <div class="c">Send your pack to tonight's bed</div>
+        <p class="kr">On the Kumano Kodō, the local tourism bureau books your inns and shuttles your bag between them. In Korea, luggage delivery exists for airports and hotels. We couldn't find one built for walkers moving stage to stage.</p>
+        <span class="tag missing">Missing</span>
+      </div>
+      <div class="card">
+        <div class="k">On the Camino</div>
+        <div class="c">A credencial to stamp, a certificate at the end</div>
+        <p class="kr">Jeju Olle has a passport and finisher certificate. The new mainland trails don't have one in English.</p>
+        <span class="tag partial">Partial</span>
+      </div>
+      <div class="card">
+        <div class="k">On the Camino</div>
+        <div class="c">Stage guides in every language</div>
+        <p class="kr">Good official maps exist, but stage-by-stage practical info (water, food, last bus, where to sleep) is scattered and mostly in Korean.</p>
+        <span class="tag partial">Partial</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">What we're building</div>
+    <h2>One app for the whole walk</h2>
+    <div class="build">
+      <div class="item"><h3>Stage planner</h3><p>Pick your days and pace. Get stages that end where there's a bed, with water, food and transport notes in English.</p></div>
+      <div class="item"><h3>Beds along the way</h3><p>Village guesthouses, temple stays and shelters, gathered and bookable in one place. No Korean phone number needed.</p></div>
+      <div class="item"><h3>Pack transfer</h3><p>Leave your bag at the door in the morning. It's waiting at your next bed when you arrive.</p></div>
+      <div class="item"><h3>Pilgrim passport</h3><p>Collect a stamp from each village. Finish the trail, get your certificate, and find a reason to come back for the next one.</p></div>
+    </div>
+    <p class="note" style="margin-top:22px">This is early. Nothing is for sale yet. Your answers below decide what we build first.</p>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap founder">
+    <svg viewBox="0 0 120 120" aria-hidden="true">
+      <circle cx="60" cy="60" r="54" fill="none" stroke="#c4472d" stroke-width="3"/>
+      <circle cx="60" cy="60" r="46" fill="none" stroke="#c4472d" stroke-width="1.2" stroke-dasharray="3 5"/>
+      <path d="M60 30 C44 46 44 74 60 90 C76 74 76 46 60 30 Z" fill="none" stroke="#c4472d" stroke-width="2.4"/>
+      <path d="M60 34 L60 86 M50 46 L60 58 L70 46 M48 62 L60 74 L72 62" fill="none" stroke="#c4472d" stroke-width="2"/>
+    </svg>
+    <div>
+      <div class="eyebrow">Why us</div>
+      <blockquote>“I'm a Dual Pilgrim. I walked the Camino Francés in winter, 32 days to Santiago, and the Kumano Kodō in Japan. Both made it simple to just walk: a bed at the end of each day, a passport to stamp. Back home, I kept asking why nobody could do that here. Korea has the trails. It just needs the rest.”</blockquote>
+      <p class="note" style="margin-top:14px">Gilpass is made by a Korean Dual Pilgrim (Camino de Santiago + Kumano Kodō, certified 2026) and app maker who also writes Korea travel how-to guides. Small, independent, building in the open.</p>
+    </div>
+  </div>
+</section>
+
+<section id="join">
+  <div class="wrap">
+    <div class="eyebrow">Waitlist</div>
+    <h2>Want to walk it?</h2>
+    <p>Leave your email and we'll tell you when the first stages are ready. The questions are optional, but they help a lot.</p>
+
+    <form id="f" novalidate>
+      <fieldset>
+        <label class="q" for="email">Email *</label>
+        <input id="email" name="email" type="email" autocomplete="email" required placeholder="you@example.com">
+      </fieldset>
+
+      <div class="row2">
+        <fieldset>
+          <label class="q" for="country">Where do you live?</label>
+          <input id="country" name="country" type="text" autocomplete="country-name" placeholder="Country">
+        </fieldset>
+        <fieldset>
+          <label class="q" for="when">When might you walk in Korea?</label>
+          <select id="when" name="when">
+            <option value="">Choose…</option>
+            <option value="2027h1">Spring 2027</option>
+            <option value="2027h2">Autumn 2027</option>
+            <option value="2028">2028</option>
+            <option value="someday">Someday</option>
+          </select>
+        </fieldset>
+      </div>
+
+      <fieldset>
+        <legend>Long walks you've done</legend>
+        <div class="chips">
+          <label><input type="checkbox" name="walked" value="camino"> Camino de Santiago</label>
+          <label><input type="checkbox" name="walked" value="olle"> Jeju Olle</label>
+          <label><input type="checkbox" name="walked" value="kumano"> Kumano Kodō</label>
+          <label><input type="checkbox" name="walked" value="other"> Another long trail</label>
+          <label><input type="checkbox" name="walked" value="none"> Not yet</label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>What would you actually use?</legend>
+        <div class="chips">
+          <label><input type="checkbox" name="interest" value="planner"> Stage planner</label>
+          <label><input type="checkbox" name="interest" value="beds"> Booking beds</label>
+          <label><input type="checkbox" name="interest" value="pack"> Pack transfer</label>
+          <label><input type="checkbox" name="interest" value="passport"> Pilgrim passport</label>
+          <label><input type="checkbox" name="interest" value="guide"> Walking with a guide</label>
+        </div>
+      </fieldset>
+
+      <div class="row2">
+        <fieldset>
+          <label class="q" for="trail">Which walk interests you most?</label>
+          <select id="trail" name="trail">
+            <option value="">Choose…</option>
+            <option value="dongseo">Dongseo Trail, coast to coast (849 km)</option>
+            <option value="haeparang">Haeparang, along the east coast</option>
+            <option value="jeju">Jeju Olle</option>
+            <option value="seoul">Seoul pilgrim routes</option>
+            <option value="unsure">Not sure yet</option>
+          </select>
+        </fieldset>
+        <fieldset>
+          <label class="q" for="pay">Pack transfer, one bag, one stage: fair price?</label>
+          <select id="pay" name="pay">
+            <option value="">Choose…</option>
+            <option value="no">I'd carry my own</option>
+            <option value="u10">Under US$10</option>
+            <option value="10to20">US$10–20</option>
+            <option value="20plus">Over US$20</option>
+          </select>
+        </fieldset>
+      </div>
+
+      <fieldset>
+        <label class="q" for="note">What would stop you from walking in Korea?</label>
+        <textarea id="note" name="note" rows="3" maxlength="1000" placeholder="Anything: language, beds, safety, getting there…"></textarea>
+      </fieldset>
+
+      <label class="consent"><input type="checkbox" id="consent" required> <span>I agree that Gilpass stores my email and answers to contact me about the trail. I can ask for them to be deleted anytime. <a href="privacy.html">Privacy</a></span></label>
+
+      <button class="btn" type="submit" id="go">Join the waitlist</button>
+      <div class="msg" id="msg" role="status" aria-live="polite"></div>
+    </form>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="eyebrow">Questions</div>
+    <h2>Good to know</h2>
+    <details><summary>Is the Dongseo Trail open?</summary><p>Partly. The Korea Forest Service ran a 512 km pilot opening in autumn 2026, and the full 849 km route is planned to open in 2027.¹ Dates can move, and we'll keep the waitlist posted.</p></details>
+    <details><summary>Do I need to camp?</summary><p>Today, mostly yes on the Dongseo Trail: the official overnight options are shelters and campsites. Finding real beds near each stage is the first thing we're working on.</p></details>
+    <details><summary>Is it hard?</summary><p>It's a forest and mountain trail, hillier than the Camino Francés. We'll mark each stage's climb and offer shorter options.</p></details>
+    <details><summary>Is Gilpass part of the government or the trail authority?</summary><p>No. Gilpass is an independent project. Official trail information comes from the Korea Forest Service and local governments.</p></details>
+    <details><summary>Does joining cost anything?</summary><p>No. Joining the waitlist is free and nothing is for sale yet.</p></details>
+  </div>
+</section>
+
+<div class="wrap">
+  <footer>
+    <div>© 2026 Gilpass · <a href="privacy.html">Privacy</a> · <a href="mailto:sosolab100@gmail.com">sosolab100@gmail.com</a></div>
+    <ol>
+      <li>Korea Forest Service announcements as reported by Korean media, 2025–2026. Route length and opening dates may change.</li>
+      <li>Jeju Olle figures reported in Korean media: 1,773 foreign 100 km finishers in H1 2026 vs 715 a year earlier.</li>
+    </ol>
+  </footer>
+</div>
+
+<script src="config.js?v=202612071422"></script>
+<script>
+(function () {
+  var cfg = window.GIL_CONFIG || {};
+  var f = document.getElementById('f');
+  var msg = document.getElementById('msg');
+  var go = document.getElementById('go');
+  var params = new URLSearchParams(location.search);
+  var src = (params.get('src') || params.get('utm_source') || '').slice(0, 60);
+  var local = !cfg.supabaseUrl || cfg.local || params.get('local') === '1';
+
+  function picked(name) {
+    return Array.prototype.slice.call(f.querySelectorAll('input[name="' + name + '"]:checked')).map(function (i) { return i.value; });
+  }
+  function say(text, ok) { msg.textContent = text; msg.className = 'msg ' + (ok ? 'ok' : 'err'); }
+
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var email = f.email.value.trim();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { say('Please enter a valid email.', false); f.email.focus(); return; }
+    if (!document.getElementById('consent').checked) { say('Please tick the consent box so we can store your email.', false); return; }
+
+    var body = {
+      p_email: email, p_country: f.country.value.trim(), p_walked: picked('walked'), p_interest: picked('interest'),
+      p_trail: f.trail.value, p_when: f.when.value, p_pay_pack: f.pay.value, p_note: f.note.value.trim(),
+      p_src: src || null, p_lang: (navigator.language || '').slice(0, 20)
+    };
+
+    if (local) {
+      console.log('[gil] test mode, not sent:', body);
+      say("You're on the list. (test mode: nothing was sent)", true);
+      return;
+    }
+    go.disabled = true; go.textContent = 'Sending…';
+    fetch(cfg.supabaseUrl + '/rest/v1/rpc/gil_join', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', apikey: cfg.supabaseAnonKey, Authorization: 'Bearer ' + cfg.supabaseAnonKey },
+      body: JSON.stringify(body)
+    }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+      .then(function (res) {
+        if (res.ok && res.j === 'ok') { say("You're on the list. Thank you! We'll write when the first stages are ready.", true); f.reset(); }
+        else if (res.j === 'bad_email') { say("That email doesn't look right. Mind checking it?", false); }
+        else if (res.j === 'busy') { say('Lots of sign-ups right now. Please try again in a minute.', false); }
+        else { say('Something went wrong. Please try again, or email us.', false); }
+      })
+      .catch(function () { say('Network problem. Please try again.', false); })
+      .then(function () { go.disabled = false; go.textContent = 'Join the waitlist'; });
+  });
+})();
+</script>
+</body>
+</html>
